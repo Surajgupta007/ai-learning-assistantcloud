@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: ai_backend
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - PORT=5001
+      - MONGO_URI=mongodb+srv://Sumit007:Sumit000@ailerner.uy4ebpe.mongodb.net/
+      - JWT_SECRET=supersecretjwtkey_for_development_purposes_only
+      - JWT_EXPIRE=30d
+      - GEMINI_API_KEY=AIzaSyCRR_Xqw_h-LBMIwbSVs0M3uEGz959C1nk
+      - CLOUDINARY_CLOUD_NAME=dif6vnrzi
+      - CLOUDINARY_API_KEY=561615831951531
+      - CLOUDINARY_API_SECRET=ys4raG2ymBZ06CMpaSJNuaNWAWM
+      - CLIENT_URL=http://localhost,http://your-ec2-ip,https://your-domain.com
+    volumes:
+      - uploads-data:/app/uploads
+    # Expose port internally to the docker network, no need to expose publicly.
+    # But mapped here for local testing if desired.
+    ports:
+      - "5001:5001"
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: ai_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  uploads-data:
