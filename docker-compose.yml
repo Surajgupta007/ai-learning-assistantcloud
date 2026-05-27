@@ -17,7 +17,7 @@ services:
       - CLOUDINARY_CLOUD_NAME=dif6vnrzi
       - CLOUDINARY_API_KEY=561615831951531
       - CLOUDINARY_API_SECRET=ys4raG2ymBZ06CMpaSJNuaNWAWM
-      - CLIENT_URL=http://localhost,http://your-ec2-ip,https://your-domain.com
+      - CLIENT_URL=http://localhost,http://13.48.148.101,https://your-domain.com
     volumes:
       - uploads-data:/app/uploads
     # Expose port internally to the docker network, no need to expose publicly.
